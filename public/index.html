@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stock Monitor Web</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="title">
+        <div class="h1">Stock Monitor</div>
+        <div class="sub">
+          本页面仅用于信息展示与研究；事件影响/股价估算/模型信号均不构成投资建议。
+        </div>
+      </div>
+      <div class="controls">
+        <input id="symbolInput" class="input" placeholder="添加股票，例如 600309.SH" />
+        <button id="addBtn" class="btn">添加</button>
+        <button id="refreshBtn" class="btn btn-secondary">刷新</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="panel left">
+        <div class="panel-title">关注列表</div>
+        <div id="watchlist" class="watchlist"></div>
+      </section>
+
+      <section class="panel right">
+        <div class="top-row">
+          <div class="card">
+            <div class="card-title">概览</div>
+            <div id="summary" class="summary"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">模型信号（非建议）</div>
+            <div id="signal" class="signal"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">K线（收盘价折线展示）</div>
+          <div class="chart-controls">
+            <label class="label">粒度
+              <select id="intervalSelect" class="select">
+                <option value="day" selected>日</option>
+                <option value="week">周</option>
+                <option value="month">月</option>
+                <option value="60m">60分钟</option>
+                <option value="30m">30分钟</option>
+                <option value="15m">15分钟</option>
+                <option value="5m">5分钟</option>
+                <option value="1m">1分钟</option>
+              </select>
+            </label>
+            <label class="label">起
+              <input id="begInput" class="input input-small" placeholder="YYYYMMDD 或 YYYYMMDDHHmmss" />
+            </label>
+            <label class="label">止
+              <input id="endInput" class="input input-small" placeholder="YYYYMMDD 或 YYYYMMDDHHmmss" />
+            </label>
+            <label class="label">点数
+              <input id="limitInput" class="input input-tiny" value="365" />
+            </label>
+            <button id="applyChartBtn" class="btn btn-secondary btn-small">应用</button>
+          </div>
+          <canvas id="chart" height="140"></canvas>
+          <div class="chart-hint">提示：输入 `beg/end` 可用 `YYYYMMDD` 或 `YYYYMMDDHHmmss`；分钟级更适合用 `limit` 控制点数。</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">近期事件（新闻标题规则化识别，需人工核实）</div>
+          <div id="events" class="events"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        数据源：行情/日线（东方财富），新闻（GDELT）；如接口不可用可切换离线模式或改 provider。
+      </div>
+    </footer>
+
+    <script src="/mini-chart.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
